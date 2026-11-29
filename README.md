@@ -16,6 +16,10 @@ docker compose up --build
 
 No `.env` file and no API keys are needed. Demo shop data loads on first start.
 
+> **Open it at `http://localhost:3000` in Chrome** to use the microphone. Chrome blocks the mic on
+> other addresses such as `0.0.0.0` or a plain-http IP. Typing in the text box and the sample
+> sentence buttons work on any address, so every feature can be tried without a microphone.
+
 Without Docker:
 
 ```bash
@@ -70,6 +74,13 @@ ASR_API_KEY=your-key docker compose up --build
 The app switches to server speech by itself when browser speech fails, or you can force it in
 Settings. The microphone needs **https or localhost**: to try on a phone, serve the app through
 an https tunnel or deploy it. Without any key the app still starts; typing and dictation work.
+
+## Deploy to a public https link (optional)
+
+The Dockerfile listens on the `PORT` variable if the host sets one, otherwise on 3000.
+On Render: New > Web Service > connect this repo > Runtime: Docker > add `ASR_API_KEY` under
+Environment (never in the repo) > Deploy. Free instances sleep after about 15 minutes idle, so
+the first visit can take a minute to wake, and the demo database resets on each restart.
 
 ## Optional AI fallback
 
