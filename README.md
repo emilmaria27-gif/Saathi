@@ -105,3 +105,6 @@ docs/       Submission text, demo script, Wispr Flow notes, pitch deck
 - No WhatsApp Business API: reminders open WhatsApp with a prefilled message.
 - One demo shop, no login, no real payments.
 - Not yet reviewed for India's data-protection law (DPDP Act 2023) before real launch.
+
+
+Copyright (c) 2026 Emil Maria Sebastian. All rights reserved.
