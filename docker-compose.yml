@@ -1,0 +1,22 @@
+# One command: docker compose up --build   ->  http://localhost:3000
+# Works with no .env file and no API keys.
+services:
+  saathi:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - LLM_MODEL=${LLM_MODEL:-claude-sonnet-5-5}
+      - ASR_API_KEY=${ASR_API_KEY:-}
+      - ASR_BASE_URL=${ASR_BASE_URL:-https://api.openai.com/v1}
+      - ASR_MODEL=${ASR_MODEL:-whisper-1}
+      - SEED_DEMO=${SEED_DEMO:-true}
+      - HIGH_VALUE_THRESHOLD=${HIGH_VALUE_THRESHOLD:-5000}
+      - DEFAULT_UPI_ID=${DEFAULT_UPI_ID:-demo@upi}
+      - TZ=Asia/Kolkata
+    volumes:
+      - saathi-data:/app/data
+    restart: unless-stopped
+volumes:
+  saathi-data:

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d2a5b">
+<title>Saathi: say it, and it's written</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="consent" class="sheet" hidden>
+  <div class="sheet-body">
+    <h2>Saathi writes your credit book</h2>
+    <p>Saathi is an AI assistant. It keeps your shop's records private and uses them only to run your ledger. You can delete everything any time in Settings.</p>
+    <button id="consent-yes" class="primary big">I agree, start</button>
+  </div>
+</div>
+
+<main id="app">
+  <header class="top">
+    <div>
+      <h1 id="shop">Saathi</h1>
+      <p class="sub" id="ai-note">Voice ledger</p>
+    </div>
+    <div class="langs" role="group" aria-label="Language" id="langs"></div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <section id="tab-talk" class="tab" aria-live="polite">
+    <div class="stage">
+      <button id="mic" class="mic" aria-label="Tap to speak" data-state="idle">
+        <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path fill="currentColor" d="M12 15a3.5 3.5 0 0 0 3.5-3.5V6a3.5 3.5 0 1 0-7 0v5.5A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.91V20H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-2.59A6 6 0 0 0 18 11.5Z"/></svg>
+      </button>
+      <p id="mic-status" class="status">Tap and speak</p>
+    </div>
+
+    <div id="heard" class="heard" hidden></div>
+    <div id="reply" class="reply"></div>
+
+    <div id="card" class="card" hidden>
+      <div class="card-top"><span id="card-type" class="pill"></span><span id="card-large" class="warn" hidden>Large amount</span></div>
+      <div id="card-amount" class="amount"></div>
+      <div id="card-name" class="who"></div>
+      <div id="card-item" class="item"></div>
+    </div>
+
+    <div id="choices" class="choices"></div>
+
+    <div id="reminder" class="remind" hidden>
+      <p id="rem-msg"></p>
+      <div class="row">
+        <a id="rem-wa" class="primary" target="_blank" rel="noopener">Send on WhatsApp</a>
+        <button id="rem-copy" class="ghost">Copy</button>
+      </div>
+    </div>
+
+    <button id="undo" class="ghost undo" hidden>Undo last entry</button>
+
+    <form id="typed" class="typed" autocomplete="off">
+      <label for="text">Type, or dictate with Wispr Flow</label>
+      <div class="row">
+        <input id="text" type="text" inputmode="text" enterkeyhint="send" placeholder="Ramesh 500 rupees credit">
+        <button class="primary" type="submit">Send</button>
+      </div>
+    </form>
+
+    <details class="samples">
+      <summary>Try a sample sentence</summary>
+      <div id="sample-list"></div>
+    </details>
+  </section>
+
+  <section id="tab-ledger" class="tab" hidden>
+    <h2>Who owes you</h2>
+    <ul id="ledger-list" class="list"></ul>
+  </section>
+
+  <section id="tab-dues" class="tab" hidden>
+    <h2>Biggest dues</h2>
+    <ul id="dues-list" class="list"></ul>
+  </section>
+
+  <section id="tab-today" class="tab" hidden>
+    <h2>Today</h2>
+    <div id="today" class="today"></div>
+    <button id="play-summary" class="primary">Play today's summary</button>
+  </section>
+
+  <section id="tab-settings" class="tab" hidden>
+    <h2>Settings</h2>
+    <label class="toggle"><input type="checkbox" id="speak-toggle" checked> Speak replies aloud</label>
+    <label class="toggle"><input type="checkbox" id="force-server"> Use server speech (works in any browser)</label>
+    <p class="hint" id="force-server-note"></p>
+    <p class="hint" id="voice-hint"></p>
+    <div class="row">
+      <button id="reset-demo" class="ghost">Reset demo data</button>
+      <button id="delete-data" class="danger">Delete all my data</button>
+    </div>
+    <p class="hint">Hindi and Malayalam wording is a first draft and needs review by native speakers.</p>
+  </section>
+</main>
+
+<nav class="tabs" id="tabs" aria-label="Sections">
+  <button data-tab="talk" aria-current="page">Talk</button>
+  <button data-tab="ledger">Ledger</button>
+  <button data-tab="dues">Dues</button>
+  <button data-tab="today">Today</button>
+  <button data-tab="settings">Settings</button>
+</nav>
+<script src="/app.js"></script>
+</body>
+</html>
